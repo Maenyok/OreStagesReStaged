@@ -35,4 +35,13 @@ jobs:
       - name: Build and test with Gradle
         run: ./gradlew build
 
+      - name: List built artifacts (debug)
+        run: ls -la build/libs
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: orestages-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
       
