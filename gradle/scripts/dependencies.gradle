@@ -39,7 +39,6 @@ dependencies {
     compileOnly "CraftTweaker2:ZenScript:4.1.20.695"
     compileOnly "CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.695"
     implementation("com.cleanroommc:groovyscript:1.2.2") { transitive = false }
-    implementation "mcjty.theoneprobe:TheOneProbe-1.12:1.12-1.4.28-17"
 
     implementation rfg.deobf('curse.maven:had-enough-items-557549:7282920')
     implementation rfg.deobf("curse.maven:bookshelf-228525:2836960")
