@@ -10,6 +10,7 @@ import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.util.Tuple;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLLoadCompleteEvent;
@@ -37,10 +38,16 @@ public class OreStages {
     public static final LoggingHelper LOG = new LoggingHelper("Ore Stages");
     
     @EventHandler
-    @SideOnly(Side.CLIENT)
     public void onLoadComplete(FMLLoadCompleteEvent event) {
-        // Add a resource reload listener to refresh with texture packs.
-        ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(listener -> replaceModels());
+        // Only register the client-side resource reload listener when actually running on the
+        // client. @SideOnly is stripped from mod classes at reobfuscation time, so any client
+        // class/method reference (like Minecraft.getMinecraft(), which does not exist in the
+        // deobfuscated/dev runtime) must be guarded by an explicit side check at runtime,
+        // otherwise a NoSuchMethodError crashes the game during mod loading.
+        if (FMLCommonHandler.instance().getSide() == Side.CLIENT) {
+            // Add a resource reload listener to refresh with texture packs.
+            ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager()).registerReloadListener(listener -> replaceModels());
+        }
     }
     
     @SideOnly(Side.CLIENT)
